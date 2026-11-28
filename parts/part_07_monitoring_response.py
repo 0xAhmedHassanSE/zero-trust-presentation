@@ -48,7 +48,6 @@ from core.theme import (
     add_solid_card,
     add_textbox,
     rgb,
-    set_notes,
 )
 
 PART_LABEL = "Part 07  ·  Monitoring & Response"
@@ -467,14 +466,13 @@ def _build_slide_2_cdm_siem(prs):
     anim.apply()
 
     _enforce_ltr(slide)
-    set_notes(
-        slide,
-        "[~40 sec] Continuous Diagnostics and Mitigation turns every control we just designed into a live sensor. "
-        "Identity logs from Part 2, endpoint posture signals from Part 3, east-west campus flows from Part 5, and "
-        "remote ZTNA sessions from Part 6 all stream continuously into a centralized Campus SIEM. [Click] Inside the "
-        "SIEM, raw logs are ingested, normalized into one canonical schema across independent departments and labs, "
-        "and correlated to reveal multi-step attacks that isolated tools miss. [Click] That enriched stream powers two "
-        "outputs: a unified Campus SOC view and our behavioral analytics engine—UEBA—which we examine next.",
+    slide.notes_slide.notes_text_frame.text = (
+        'Slide 2:أول خطوة عندنا هي CDM Telemetry؛ بنجمع بيانات لحظية من 4 مصادر رئيسية مربوطة بباقي أجزاء التيم:   '
+        'سجلات الدخول والـ MFA من الـ Identity Providers (P2).حالة الأجهزة والتحديثات من الـ Endpoint Telemetry (P3).'
+        'حركة الترافيك الداخلي في الجامعة من الـ Campus Network (P5).وجلسات الوصول عن بُعد من الـ ZTNA (P6).'
+        'كل البيانات دي بتدخل على محرك Centralized SIEM بيمر بـ 3 مراحل: بيعمل Ingestion للـ Logs لحظياً، '
+        'بعدين Normalization عشان يوحد صيغة البيانات من مختلف الأجهزة، وأخيراً Correlation عشان يربط الأحداث ببعضها '
+        'ويكشف أي سلسلة هجوم. والمخرجات دي بتغذي المرحلة الجاية وهي الـ UEBA وبتعملنا رؤية موحدة في الـ Unified Campus SOC."'
     )
     return slide
 
@@ -544,15 +542,14 @@ def _build_slide_3_ueba(prs):
     _fix_table_tcpr_order(slide)
     _enforce_ltr(slide)
 
-    set_notes(
-        slide,
-        "[~45 sec] Correlation alone only catches known attack signatures. To detect stolen credentials or insider "
-        "misuse, UEBA models normal behavior for every campus entity. For students, it learns typical dorm and LMS "
-        "patterns—so impossible travel or a credential-stuffing burst immediately spikes risk. For faculty and "
-        "researchers, a 3 AM bulk transfer from a research cluster stands out sharply against daytime grading "
-        "routines. For lab PCs and smart-campus IoT, any sudden east-west port scan or unexpected outbound beacon "
-        "breaks a tightly predictable baseline. Once UEBA flags these anomalies, the key Zero Trust question is: "
-        "how do those risk signals change active access in real time?",
+    slide.notes_slide.notes_text_frame.text = (
+        'Slide 3 القواعد الثابتة لوحدها مش كفاية لأن الهاكر ممكن يسرق يوزر وباسورد حقيقيين. فهنا بييجي دور UEBA؛ '
+        'بيستخدم الذكاء الاصطناعي عشان يتعلم السلوك الطبيعي (Normal Baseline) لكل فئة في الجامعة ويلقط أي شذوذ:   '
+        'الطلبة (Students): الطبيعي يفتحوا الـ LMS وقت الدراسة؛ فلو حساب فتح من قارتين في 15 دقيقة (Impossible travel) '
+        'ده معناه إن الحساب اتسرق.الدكاترة والباحثين (Faculty): لو حصل سحب بيانات ضخم (Bulk export) الساعة 3 الفجر من '
+        'سيرفر أبحاث لجهاز مجهول، ده تسريب بيانات أو جلسة مسروقة.أجهزة المعامل (Lab Workstations): لو جهاز معمل بدأ يعمل '
+        'SMB أو SSH scanning على شبكات كليات تانية، دي محاولة حركة أفقية (Lateral movement).أجهزة الـ IoT والكاميرات: '
+        'لو كاميرا بدأت تبعت ترافيك غريب لـ IP خارجي عبر DNS tunneling، فده معناه إنها اتهكرت وبقت نقطة ارتكاز للمهاجم."'
     )
     return slide
 
@@ -793,15 +790,13 @@ def _build_slide_4_closed_loop(prs):
     anim.apply()
 
     _enforce_ltr(slide)
-    set_notes(
-        slide,
-        "[~45 sec] Here is the core Zero Trust feedback loop tying monitoring directly back into NIST SP 800-207 "
-        "authorization from Part 4. [Click] Start at Step 1: an approved session runs through the Policy Enforcement "
-        "Point while streaming telemetry. [Click] At Step 2, SIEM and UEBA detect a mid-session anomaly—for example, "
-        "an account suddenly pulling research lab files off-hours. [Click] At Step 3, that risk signal immediately "
-        "decays the live trust score—say from 92 down into the critical band—long before a token would normally "
-        "expire. [Click] At Step 4, the Policy Engine re-evaluates access and instructs the Policy Administrator to "
-        "command the PEP to step up verification or sever the session immediately. Trust is never static.",
+    slide.notes_slide.notes_text_frame.text = (
+        'Slide 4:  في السلايد دي بنقفل الدائرة المعمارية لمعيار NIST SP 800-207. طول ما الجلسة شغالة عبر الـ PEP، بتطلع بيانات حية.\n'
+        'أول ما الـ SIEM والـ UEBA يلقطوا سلوك شاذ في نص الجلسة، بيحصل Dynamic Trust Score Decay؛ يعني درجة ثقة الجلسة بتقع فوراً '
+        'من 92 لـ 28 مثلاً من غير ما نستنى وقت الـ Token يخلص.\n'
+        'الرقم الجديد ده بيروح فوراً للـ Policy Engine والـ Policy Administrator (P4) عشان ياخدوا قرار لحظي بناءً على 3 مستويات:   '
+        'من 80 لـ 100: Trusted، فبنعمل Allow ويكمل شغله عادي.من 45 لـ 79: Suspicious، فبنطلب Step-Up MFA.'
+        'ومن 0 لـ 44: Critical، فبنعمل Revoke & Isolate فوراً."'
     )
     return slide
 
@@ -840,14 +835,12 @@ def _build_slide_5_soar(prs):
     )
     _enforce_ltr(slide)
 
-    set_notes(
-        slide,
-        "[~45 sec] Because university SOC teams are lean while campus attacks move at machine speed, SOAR playbooks "
-        "automate graduated containment based on risk severity. At Tier 1, moderate anomalies trigger step-up MFA, "
-        "verifying legitimate students or faculty with minimal friction. At Tier 2, confirmed credential abuse "
-        "automatically revokes active SSO and OAuth tokens across all apps. At Tier 3, an infected lab PC or BYOD "
-        "laptop is micro-quarantined by the Policy Enforcement Point so lateral movement stops cold. Finally, Tier 4 "
-        "enriches an XDR forensic timeline and alerts human SOC analysts only when expert triage is truly needed.",
+    slide.notes_slide.notes_text_frame.text = (
+        'Slide 5 عشان نوقف الهجوم بسرعة الآلة قبل ما ينتشر، بنستخدم SOAR Playbooks بتنفذ استجابة متدرجة على 4 مستويات (Tiers) '
+        'حسب خطورة الموقف:   Tier 1: لو الخطر متوسط، بنطلب Step-Up MFA من غير ما نعطل المستخدم الطبيعي.'
+        'Tier 2: لو اتأكدنا إن الحساب مخترق، بنعمل Real-Time Token Revocation ونلغي الجلسة في ثواني عن طريق الـ IdP API.'
+        'Tier 3: لو في اشتباه في Malware أو فحص للشبكة، بنعمل Micro-Quarantine عن طريق الـ PEP ونعزل الجهاز في منطقة حجر صحي مقيدة.'
+        'Tier 4: وأخيراً SOC Escalation؛ النظام بيجمع كل الأدلة والجدول الزمني تلقائياً ويفتح تذكرة لفريق أمن المعلومات في الجامعة عشان يكملوا التحقيق."'
     )
     return slide
 
@@ -1064,15 +1057,12 @@ def _build_slide_6_metrics(prs):
     anim.apply()
 
     _enforce_ltr(slide)
-    set_notes(
-        slide,
-        "[~45 sec] To verify that our monitoring and automation layer actually works, campus security teams track "
-        "three headline KPIs. Mean Time to Detect drops from days to minutes through correlated SIEM feeds and UEBA "
-        "baselines. Mean Time to Respond collapses to seconds as SOAR playbooks automatically revoke tokens or "
-        "quarantine compromised hosts. And crucially for resource-constrained universities, richer identity and device "
-        "context dramatically reduces the False Positive Rate so analysts aren't drowned in noise. With the complete "
-        "technical stack now visible and measurable, the next challenge is rolling this architecture out across a "
-        "brownfield campus and evaluating its full operational ROI.",
+    slide.notes_slide.notes_text_frame.text = (
+        'Slide 6:  في النهاية، بنقيس نجاح المنظومة دي بناءً على دراسات NIST و CISA من خلال 3 مؤشرات أساسية:   '
+        'MTTD (متوسط وقت الاكتشاف): قللنا وقت اكتشاف الهجوم من أيام لدقائق معدودة.'
+        'MTTR (متوسط وقت الاستجابة): بفضل الـ SOAR، العزل وإلغاء الصلاحيات بيحصلوا في ثواني قبل أي انتشار جانبي.'
+        'FPR (معدل الإنذارات الكاذبة): دمج سياق الهوية وحالة الجهاز بيقلل التنبيهات الغلط، '
+        'وده بيحمي فريق الـ SOC الصغير في الجامعة من الإرهاق وبيضمن إن المحاضرات متتعطلش'
     )
     return slide
 
@@ -1098,12 +1088,11 @@ def build_part_07(prs) -> list:
         transition="push_left",
     )
     _enforce_ltr(s1)
-    set_notes(
-        s1,
-        "[~20 sec] Once identity, device posture, policy enforcement, campus micro-segmentation, and remote ZTNA "
-        "are in place, Zero Trust still assumes breach. In Part 7, we explore how continuous monitoring and "
-        "automated response give a university campus real-time visibility and machine-speed containment across every "
-        "active session.",
+    s1.notes_slide.notes_text_frame.text = (
+        'Slide 1:\n'
+        '"هتكلم دلوقتي عن Part 07: Continuous Monitoring and Automated Response.\n'
+        "في الـ Zero Trust إحنا بنشتغل بمبدأ 'Assume Breach'؛ يعني بنفترض إن الاختراق ممكن يحصل في أي لحظة سواء الجلسة من جوه الجامعة "
+        'أو من بره. وعشان نأمن ده، بنمشي في دورة مستمرة بتبدأ بتجميع البيانات، ثم التحليل، ثم إعادة تقييم الثقة، وأخيراً الرد التلقائي."'
     )
     slides.append(s1)
 
