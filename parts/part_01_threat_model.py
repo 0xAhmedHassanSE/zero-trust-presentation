@@ -692,16 +692,11 @@ def _build_slide_03_boundary_shift(prs):
 
     set_notes(
         slide,
-        "Slide 3 — Core Zero Trust Tenets & Architectural Boundary Shift (NIST SP 800-207 [1]):\n"
-        "- Walk through the 3 core tenets first: Never Trust Always Verify, Least Privilege, Assume Breach.\n"
-        "- Click 1 (Left): In the perimeter model, a single border firewall creates one giant Implicit Trust Zone "
-        "across the campus LAN. One compromised lab PC or phished student login lets attackers pivot East-West "
-        "toward Student Records.\n"
-        "- Click 2 (Right): Zero Trust treats campus Wi-Fi as untrusted and places a Policy Enforcement Point (PEP) "
-        "backed by a Policy Decision Point (PDP) directly in front of each Enterprise Resource. Access is evaluated "
-        "per Subject (User + Device + App) per session: e.g., Guests are dropped at P1/P2; an authorized lecturer on "
-        "an unhealthy laptop is blocked from P1/P2 and restricted to read-only LMS.\n"
-        "- Reference: NIST SP 800-207 (Rose et al., 2020); Kindervag (2010).",
+        "\u200f• بنطبق معيار \u200eNIST SP 800-207\u200e\u200f القايم على ٣ مبادئ: ١- \u200eNever Trust, Always Verify\u200e\u200f، ٢- \u200eEnforce Least Privilege\u200e\u200f، ٣- \u200eAssume Breach\u200e\u200f.\n\n"
+        "\u200f• في النظام القديم (\u200eLegacy Perimeter\u200e\u200f): بمجرد ما الـ \u200eUser\u200e\u200f يعدي الـ \u200eOuter Firewall\u200e\u200f وياخد \u200eInternal IP\u200e\u200f، بيدخل \u200eImplicit Trust Zone\u200e\u200f وبيكون الـ \u200eBlast Radius\u200e\u200f على مستوى الجامعة كلها.\n\n"
+        "\u200f• في الـ \u200eZero Trust (ZTA)\u200e\u200f: الـ \u200eSubject\u200e\u200f (\u200eUser Identity + Endpoint Device + App Context\u200e\u200f) بيعدي الأول على الـ \u200ePDP\u200e\u200f (الـ \u200eBrain\u200e\u200f) لتقييم الهوية وصحة الجهاز.\n\n"
+        "\u200f• بناءً عليه الـ \u200ePEP\u200e\u200f (الـ \u200eGate\u200e\u200f حوالين كل \u200eResource\u200e\u200f) بيفتح أو يعمل \u200eDrop\u200e\u200f للـ \u200eSession\u200e\u200f.\n\n"
+        "\u200f• وبكده منعنا الـ \u200eLateral Movement\u200e\u200f وحصرنا الـ \u200eBlast Radius\u200e\u200f في \u200eSession\u200e\u200f واحدة بس.",
     )
     return slide
 
@@ -728,9 +723,10 @@ def build_part_01(prs) -> list:
     )
     set_notes(
         s1,
-        "Opening technical section (Part 01 — Threat Model & Trust Boundaries, Ahmed Hassan Mohamed Mostafa, "
-        "CSE 4th Year, Zagazig University). Introduces why university campuses cannot rely on legacy perimeter "
-        "security and sets the threat model foundation using NIST SP 800-207.",
+        "\u200f• بسم الله الرحمن الرحيم، أنا أحمد حسن.\n\n"
+        "\u200f• هتكلم النهارده عن: \u200ePart 1: Threat Model & Trust Boundaries\u200e\u200f.\n\n"
+        "\u200f• هنوضح ليه النظام القديم (\u200eCastle-and-Moat\u200e\u200f) فشل في تأمين شبكات الجامعات.\n\n"
+        "\u200f• وإزاي الـ \u200eZero Trust\u200e\u200f حل المشكلة دي بنقل حدود الثقة حوالين كل \u200eResource\u200e\u200f لوحده.",
     )
     slides.append(s1)
 
@@ -765,12 +761,11 @@ def build_part_01(prs) -> list:
     )
     set_notes(
         s2,
-        "Slide 2 — The Open Campus Challenge & Four Broken Trust Assumptions:\n"
-        "- Unlike closed corporate offices, a university functions like a busy small city where students, lecturers, "
-        "administrators, and guests connect and disconnect hourly with unmanaged devices.\n"
-        "- Walk through each broken assumption: (1) malware downloaded at home walks in on campus Wi-Fi; "
-        "(2) university-owned laptops travel and lab PCs take student USBs; (3) one compromised login exposes internal "
-        "servers; (4) ignoring East-West traffic enables lateral movement from a lab machine to Student Records.",
+        "\u200f• شبكة الجامعة مفتوحة وبتكسر ٤ افتراضات قديمة:\n\n"
+        "\u200f• الافتراض الأول (إن اللي جوه الشبكة آمن): وجود آلاف من أجهزة الطلبة والـ \u200eGuests\u200e\u200f والـ \u200eIoT\u200e\u200f بيخلي أي \u200eMalware\u200e\u200f يعدي الـ \u200eOuter Firewall\u200e\u200f بسهولة.\n\n"
+        "\u200f• الافتراض التاني (إن أجهزة الجامعة دايمًا آمنة): أجهزة الدكاترة بتتصل بـ \u200ePublic Wi-Fi\u200e\u200f بره، وأجهزة المعامل يدخلها \u200eUSBs\u200e\u200f أو تتسرق.\n\n"
+        "\u200f• الافتراض التالت (إننا يكفي نعمل تسجيل دخول مرة واحدة): أي باسورد مسروق بالـ \u200ePhishing\u200e\u200f بيدخّل المهاجم على الـ \u200eFlat Campus LAN\u200e\u200f ويتنقل بين السيرفرات.\n\n"
+        "\u200f• الافتراض الرابع (إن مراقبة الحركة الداخلية مش مهمة): النظام القديم بيراقب الترافيك الخارجي بس (\u200eNorth–South\u200e\u200f) وسايب الداخلي (\u200eEast–West\u200e\u200f)، فالمهاجم بيوصل لقواعد بيانات الإدارة.",
     )
     slides.append(s2)
 
@@ -842,14 +837,11 @@ def build_part_01(prs) -> list:
 
     set_notes(
         s4,
-        "Slide 4 — Campus Asset Threat Matrix & Engineering Priority Justification:\n"
-        "- P1 (Student-Records System): Highest priority because silent grade tampering is irreversible and national ID / "
-        "financial leaks create severe legal liability; neither guests nor unmanaged student devices need admin access.\n"
-        "- P2 (Laboratory Servers): Highest active compromise risk since students intentionally upload and run code; "
-        "expensive GPU clusters attract cryptojacking, so a two-way boundary traps breaches inside the lab zone.\n"
-        "- P3 (Learning Portal / LMS): High availability for thousands of BYOD students downloading slides, with "
-        "step-up verification reserved for high-risk actions like exam uploads.\n"
-        "- Core (IdP & PDP): Operational backbone — if compromised or down, every PEP fails closed.",
+        "\u200f• قسمنا موارد الجامعة لأربع مستويات حماية حسب الـ \u200eRisk\u200e\u200f والـ \u200eUsability\u200e\u200f:\n\n"
+        "\u200f• \u200eP1 (Student Records)\u200e\u200f: أعلى حماية (\u200eStrictest PEP\u200e\u200f) ضد سرقة البيانات أو تغيير الدرجات، وممنوع دخول أجهزة الطلبة والـ \u200eGuests\u200e\u200f.\n\n"
+        "\u200f• \u200eP2 (Lab Servers)\u200e\u200f: محمية بـ \u200eTwo-way PEP\u200e\u200f يمنع الـ \u200eMalicious scripts\u200e\u200f وتعدين العملات، ويمنع الوصول لسيرفرات الإدارة.\n\n"
+        "\u200f• \u200eP3 (LMS)\u200e\u200f: متاحة لأجهزة الطلبة لضمان استمرارية الدراسة، بس معزولة تمامًا عن \u200eP1\u200e\u200f و\u200eP2\u200e\u200f.\n\n"
+        "\u200f• \u200eControl Plane (IdP & PDP)\u200e\u200f: مركز التحكم وإدارة الهويات؛ بنأمنه بـ \u200eActive-Active Clusters\u200e\u200f عشان الشبكة متقعش.",
     )
     slides.append(s4)
 
@@ -920,13 +912,10 @@ def build_part_01(prs) -> list:
 
     set_notes(
         s5,
-        "Slide 5 — Evaluating the Threat Model Through Three Realistic Campus Failure Scenarios:\n"
-        "1. Lost/Stolen Laptop: A lecturer leaves a laptop in a taxi — resource boundaries nullify saved network "
-        "profiles and block the flagged device at the door.\n"
-        "2. Phished Student Account: Stolen student credentials cannot scan internal subnets or touch P1 Records / "
-        "P2 Lab Servers, cutting the blast radius by over 90% down to basic LMS course slides.\n"
-        "3. Unavailable Identity Service: Exposes the primary Zero Trust trade-off — because PEPs fail closed to stay "
-        "secure, redundant active-active IdP/PDP clusters and short-term cached session tokens are essential.",
+        "\u200f• إزاي الـ \u200eBoundaries\u200e\u200f بتتعامل مع ٣ سيناريوهات حقيقية:\n\n"
+        "\u200f• جهاز ضايع أو مسروق: بنطلب \u200eFresh Verification\u200e\u200f لكل سيشن، فالجهاز بيتعمله بلوك من على الباب.\n\n"
+        "\u200f• اختراق حساب طالب: الـ \u200ePEPs\u200e\u200f بتخفي السيرفرات الحرجة وتحصر الطالب في الـ \u200eLMS slides\u200e\u200f، وده بيقلل الـ \u200eBlast Radius\u200e\u200f بأكتر من ٩٠٪.\n\n"
+        "\u200f• عطل في نظام التحكم المركزي: البوابات بتقفل للأمان، وبنضمن استمرارية الشغل بالـ \u200eActive-Active Clusters\u200e\u200f والـ \u200eCached Tokens\u200e\u200f.",
     )
     slides.append(s5)
 
@@ -954,13 +943,13 @@ def build_part_01(prs) -> list:
     )
     set_notes(
         s6,
-        "Slide 6 — Key Engineering Lessons & Narrative Handoff to Part 02 (Identity & Authentication):\n"
-        "- Summarize the four core boundary takeaways from our threat model (abandoning location trust, "
-        "per-resource PEP/PDP placement, risk-tiered friction so BYOD learning stays usable, and resilient "
-        "control-plane availability).\n"
-        "- Key transition point: Authentication proves who is at the keyboard, while authorization and device "
-        "health are checked separately at each boundary. Now that the outer perimeter is gone, our next step "
-        "is establishing Identity as the campus's first verification pillar (hands off naturally to Part 02).",
+        "\u200f• في الخاتمة: وجود \u200ePer-resource boundaries\u200e\u200f بيقضي على الـ \u200eImplicit Trust Zone\u200e\u200f ويقلل الـ \u200eBlast Radius\u200e\u200f من غير ما يعطل الدراسة.\n\n"
+        "\u200f• أهم ٥ \u200eBoundary Design Principles\u200e\u200f بنخرج بيهم:\n\n"
+        "\u200f• ١- نلغي الثقة المبنية على مكان وجود الجهاز جوه شبكة الجامعة (\u200eLocation-based trust\u200e\u200f).\n\n"
+        "\u200f• ٢- نحط \u200ePEP & PDP Boundaries\u200e\u200f قدام كل \u200eCritical Resource\u200e\u200f.\n\n"
+        "\u200f• ٣- نصنف الـ \u200eResources\u200e\u200f حسب الـ \u200ePriority (P1, P2, P3)\u200e\u200f عشان الـ \u200eUsability\u200e\u200f.\n\n"
+        "\u200f• ٤- نستخدم \u200eActive-Active Clusters\u200e\u200f للحفاظ على استمرارية النظام المركزي (\u200eControl Plane\u200e\u200f) لو حصل أي عطل.\n\n"
+        "\u200f• ٥- مش مجرد \u200eLogin\u200e\u200f بباسورد يبقى إحنا في أمان، الـ \u200eStrong Identity\u200e\u200f هي الأساس. وشكرًا.",
     )
     slides.append(s6)
 
